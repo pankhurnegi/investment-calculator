@@ -1,0 +1,34 @@
+@if(!results){
+<p>Please enter some values and press "Calculate".</p>
+}
+@else {
+<table>
+    <thead>
+        <tr>
+            <th>Year</th>
+            <th>Investment Value</th>
+            <th>Interest</th>
+            <th>Total Interest</th>
+            <th>Invested Captial</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for (result of results; track result.year) {
+        <tr>
+            <td>{{ result.year }}</td>
+            <td>{{ result.valueEndOfYear | currency:"INR" }}</td>
+            <td>{{ result.interest | currency:"INR" }}</td>
+            <td>{{ result.totalInterest | currency:"INR" }}</td>
+            <td>{{ result.totalAmountInvested | currency:"INR" }}</td>
+        </tr>
+        }
+        <!-- <tr *ngFor="let result of results; let i = index">
+            <td>{{ i + 1 }}</td>
+            <td>{{ result.investmentValue | currency }}</td>
+            <td>{{ result.interest | currency }}</td>
+            <td>{{ result.totalInterest | currency }}</td>
+            <td>{{ result.investedCapital | currency }}</td>
+        </tr> -->
+    </tbody>
+</table>
+}
